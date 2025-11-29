@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+
+\usepackage[a4paper, left=2cm, right=2cm, top=2cm, bottom=2cm]{geometry}
+\usepackage[T1]{fontenc}      
+\usepackage[utf8]{inputenc}   
+\usepackage[polish]{babel}    
+
+\usepackage{tikz}
+\usetikzlibrary{angles,calc} % bez quotes
+\usepackage{caption}
+
+% Licznik zadań
+\newcounter{zadanie}
+\renewcommand{\thezadanie}{\arabic{zadanie}}
+
+% Środowisko zadania
+\newenvironment{zadanie}{
+    \refstepcounter{zadanie}%
+    \noindent\textbf{Zadanie \thezadanie}\par
+    \vspace{2mm}
+}{\par\vspace{2mm}}
+
+% Licznik odpowiedzi
+\newcounter{odpowiedz}
+\renewcommand{\theodpowiedz}{\arabic{odpowiedz}}
+
+% Środowisko rozwiązania
+\newenvironment{odpowiedz}{
+    \refstepcounter{odpowiedz}%
+    \noindent\textbf{Odpowiedź do zadania \theodpowiedz}\par
+    \vspace{2mm}
+}{\par\vspace{2mm}}
+
+\begin{document}
+
+\section{Zadania}
+
+\begin{zadanie}
+Oblicz pole powierzchni $P$ i obwód $Obw$ poniższej figury.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Wierzchołki
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (6,0);
+    \coordinate (C) at (9.4641,-6);
+    \coordinate (D) at (6,-6);
+
+    % Rysowanie figury
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[dashed] (B) -- (D);
+    
+    % Podpisy wierzchołków
+    \node[above left] at (A) {A};
+    \node[above right] at (B) {B};
+    \node[below right] at (C) {C};
+    \node[below left] at (D) {D};
+
+    % Oznaczenie boków
+    \node[right] at ($(B)!0.5!(D)$) {6}; % bok BD
+
+    % Zaznaczanie kątów w stopniach
+    \pic[draw,angle radius=5mm, pic text=${45^\circ}$,angle eccentricity=1.7]{angle=D--A--B};
+    \pic[draw,angle radius=5mm, pic text=${60^\circ}$,angle eccentricity=1.5]{angle=B--C--D};
+    \pic[draw,angle radius=5mm, pic text=${\cdot}$,angle eccentricity=0.5]{right angle=A--B--D};
+    \pic[draw,angle radius=5mm, pic text=${\cdot}$,angle eccentricity=0.5]{right angle=C--D--B};
+\end{tikzpicture}
+\end{center}
+\end{zadanie}
+
+\begin{zadanie}
+Oblicz wartości $k$ i $l$ z poniższego rysunku a następnie wyznacz pole powierzchni $P$ i obwód $Obw$ poniższego trapezu, który ma wysokość równą $2\sqrt{3}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Wierzchołki
+    \coordinate (A) at (0,-3.4641);
+    \coordinate (B) at (6,0);
+    \coordinate (C) at (10,0);
+    \coordinate (D) at (16,-3.4641);
+    \coordinate (E) at (6,-3.4641);
+    
+    % Rysowanie figury
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[dashed] (B) -- (E);
+
+    % Oznaczenie boków
+    \node[right] at ($(B)!0.5!(E)$) {$2\sqrt{3}$}; % bok BE
+    \node[below] at ($(A)!0.5!(D)$) {$16$}; % bok AD
+    \node[above left] at ($(A)!0.5!(B)$) {$l$}; % bok AD
+    \node[above] at ($(B)!0.5!(C)$) {$k$}; % bok AD
+    
+    % Podpisy wierzchołków
+    \node[below left] at (A) {A};
+    \node[above left] at (B) {B};
+    \node[above right] at (C) {C};
+    \node[below right] at (D) {D};
+
+    % Zaznaczanie kątów w stopniach
+    \pic[draw,angle radius=10mm, pic text=${30^\circ}$,angle eccentricity=1.5]{angle=E--A--B};
+    \pic[draw,angle radius=10mm, pic text=${30^\circ}$,angle eccentricity=1.5]{angle=C--D--E};
+    \pic[draw,angle radius=5mm, pic text=${\cdot}$,angle eccentricity=0.5]{right angle=D--E--B};
+\end{tikzpicture}
+\end{center}
+\end{zadanie}
+
+\begin{zadanie}
+Oblicz pole powierzchni $P$ i obwód $Obw$ poniższej figury.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Wierzchołki
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.25,-1.299);
+    \coordinate (C) at (0,-5.1961);
+    \coordinate (D) at (-2.25,-1.299);
+    
+    % Rysowanie figury
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+    % Oznaczenie boków
+    \node[below left] at ($(D)!0.5!(C)$) {$12$}; % bok DC
+    \node[below right] at ($(B)!0.5!(C)$) {$12$}; % bok BC
+    
+    % Podpisy wierzchołków
+    \node[above] at (A) {A};
+    \node[right] at (B) {B};
+    \node[below] at (C) {C};
+    \node[left] at (D) {D};
+
+    % Zaznaczanie kątów w stopniach
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=A--B--C};
+    \pic[draw,angle radius=5mm, pic text=${60^\circ}$,angle eccentricity=1.5]{angle=B--C--D};
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=C--D--A};
+\end{tikzpicture}
+\end{center}
+\end{zadanie}
+
+\newpage
+
+\begin{zadanie}
+Oblicz pole powierzchni $P$ i obwód $Obw$ poniższej figury.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    % Wierzchołki
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (6,0);
+    \coordinate (C) at (6,5.4641);
+    \coordinate (D) at (4,2);
+    \coordinate (E) at (2,2);
+    \coordinate (F) at (0,5.4641);
+    \coordinate (G) at (2,0);
+    
+    % Rysowanie figury
+    \draw[thick] (A) -- (B) -- (C) -- (D) -- (E) -- (F) -- cycle;
+    \draw[dashed] (E) -- (G);
+
+    % Oznaczenie boków
+    \node[below] at ($(A)!0.5!(B)$) {$12$}; % bok AB
+    \node[above right] at ($(F)!0.5!(E)$) {$8$}; % bok FE
+    \node[right] at ($(E)!0.5!(G)$) {$4$}; % bok FE
+    
+    % Podpisy wierzchołków
+    \node[below left] at (A) {A};
+    \node[below right] at (B) {B};
+    \node[above right] at (C) {C};
+    \node[above left] at (D) {D};
+    \node[above right] at (E) {E};
+    \node[above left] at (F) {F};
+
+    % Zaznaczanie kątów w stopniach
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=C--B--A};
+    \pic[draw,angle radius=10mm, pic text=${30^\circ}$,angle eccentricity=1.3]{angle=D--C--B};
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=B--A--F};
+    \pic[draw,angle radius=10mm, pic text=${30^\circ}$,angle eccentricity=1.3]{angle=A--F--E};
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=E--G--A};
+    \pic[draw,angle radius=5mm, pic text=$\cdot$, angle eccentricity=.5]{right angle=G--E--D};
+\end{tikzpicture}
+\end{center}
+\end{zadanie}
+
+\section{Odpowiedzi}
+
+\begin{odpowiedz}
+    \begin{itemize}
+        \item $P = 18 + 6\sqrt{3}$
+        \item $Obw = 6\sqrt{3} + 6\sqrt{2} + 6$
+    \end{itemize}
+\end{odpowiedz}
+
+\begin{odpowiedz}
+    \begin{itemize}
+        \item $k = 4$
+        \item $l = 4\sqrt{3}$
+        \item $P = 20\sqrt{3}$
+        \item $Obw = 20 + 8\sqrt{3}$
+    \end{itemize}
+\end{odpowiedz}
+
+\begin{odpowiedz}
+    \begin{itemize}
+        \item $P = 48\sqrt{3}$
+        \item $Obw = 8\sqrt{3} + 24$
+    \end{itemize}
+\end{odpowiedz}
+
+\begin{odpowiedz}
+    \begin{itemize}
+        \item $P = 48 + 16\sqrt{3}$
+        \item $Obw = 40 + 8\sqrt{3}$
+    \end{itemize}
+\end{odpowiedz}
+
+\end{document}
